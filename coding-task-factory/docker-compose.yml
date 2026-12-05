@@ -1,0 +1,61 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    container_name: coding-task-factory-backend
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: development
+      DATABASE_URL: ${DATABASE_URL:-sqlite:////data/coding_task_factory.db}
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FORMAT: ${LOG_FORMAT:-text}
+      AI_PROVIDER: ${AI_PROVIDER:-unconfigured}
+      CHALLENGES_OUTPUT_DIR: /generated_challenges
+    volumes:
+      - ./backend:/app
+      - ./generated_challenges:/generated_challenges
+      - backend_data:/data
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    container_name: coding-task-factory-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_DEV_PROXY_TARGET: http://backend:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  # Optional PostgreSQL service for PostgreSQL compatibility testing:
+  # docker compose --profile postgres up
+  postgres:
+    image: postgres:16-alpine
+    container_name: coding-task-factory-postgres
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ctf}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ctf_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-coding_task_factory}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  backend_data:
+  postgres_data:

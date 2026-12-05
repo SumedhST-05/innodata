@@ -1,0 +1,483 @@
+{
+  "id": "ec587749-f694-4927-bdad-4462dd410d11",
+  "status": "partial",
+  "methodology": {
+    "protocol": "Multi-repository generation, isolated reference synthesis, separated public/hidden/regression execution, repeated snapshot reproducibility, and AST fault injection.",
+    "semantic_reproducibility_definition": "Two challenges are equivalent if semantic intent similarity >= 0.55, acceptance criteria similarity >= 0.45, module overlap >= 0.50, and validation outcomes agree (exact wording match is not required).",
+    "fault_injection_strategies": [
+      "wrong_constant_return",
+      "bypass_validation_guards",
+      "zero_return_fault"
+    ],
+    "seed": 42,
+    "temperature": 0.2,
+    "provider": "local-grounded"
+  },
+  "dataset_details": [
+    {
+      "repository_id": "ea0c9d5f-5f96-4c97-99d9-5082c91c00da",
+      "repository_name": "shopping-app",
+      "language": "Python",
+      "framework": "FastAPI",
+      "source_type": "local_path",
+      "commit_sha": "dc91adada369d77df841ac469a3c54c32ea6f4c0",
+      "modules_count": 5
+    },
+    {
+      "repository_id": "83ca6606-1295-4b90-8554-8f8c777eaa24",
+      "repository_name": "inventory-api",
+      "language": "Python",
+      "framework": "Flask",
+      "source_type": "local_path",
+      "commit_sha": "f7550986f7830c0109e8a79ceeb3e3ff3d38a3b0",
+      "modules_count": 5
+    },
+    {
+      "repository_id": "b088ccdc-b5c2-46da-ac76-4052f278425b",
+      "repository_name": "orders-web",
+      "language": "TypeScript",
+      "framework": "React",
+      "source_type": "local_path",
+      "commit_sha": null,
+      "modules_count": 4
+    }
+  ],
+  "metrics": {
+    "challenge_generation_success_rate": 100.0,
+    "reference_implementation_success_rate": 100.0,
+    "test_pass_rate": 100.0,
+    "diversity_categories_count": 9,
+    "diversity_difficulties_count": 3,
+    "diversity_languages_count": 2,
+    "diversity_modules_count": 12,
+    "duplicate_challenge_rate": 0.0,
+    "regression_failure_rate": 0.0,
+    "reproducibility_rate": 100.0,
+    "test_effectiveness_rate": 100.0
+  },
+  "per_repository_results": [
+    {
+      "repository_id": "ea0c9d5f-5f96-4c97-99d9-5082c91c00da",
+      "repository_name": "shopping-app",
+      "language": "Python",
+      "requested_challenges": 10,
+      "generated_challenges": 10,
+      "skipped_duplicates": 0,
+      "generation_success_rate": 100.0,
+      "duplicate_challenge_rate": 0.0,
+      "references_attempted": 3,
+      "references_validated": 3,
+      "reference_success_rate": 100.0,
+      "test_suites_verified": 3,
+      "tests_executed": 40,
+      "tests_passed": 40,
+      "test_pass_rate": 100.0,
+      "regression_runs": 3,
+      "regression_failures": 0,
+      "regression_failure_rate": 0.0,
+      "unique_categories": [
+        "api_development",
+        "backend_development",
+        "bug_fixing",
+        "database_development",
+        "integration_development",
+        "refactoring",
+        "security_improvements"
+      ],
+      "unique_difficulties": [
+        "easy",
+        "hard",
+        "medium"
+      ],
+      "unique_modules": [
+        "app",
+        "cart",
+        "checkout",
+        "products",
+        "users"
+      ]
+    },
+    {
+      "repository_id": "83ca6606-1295-4b90-8554-8f8c777eaa24",
+      "repository_name": "inventory-api",
+      "language": "Python",
+      "requested_challenges": 10,
+      "generated_challenges": 10,
+      "skipped_duplicates": 0,
+      "generation_success_rate": 100.0,
+      "duplicate_challenge_rate": 0.0,
+      "references_attempted": 3,
+      "references_validated": 3,
+      "reference_success_rate": 100.0,
+      "test_suites_verified": 3,
+      "tests_executed": 36,
+      "tests_passed": 36,
+      "test_pass_rate": 100.0,
+      "regression_runs": 3,
+      "regression_failures": 0,
+      "regression_failure_rate": 0.0,
+      "unique_categories": [
+        "api_development",
+        "backend_development",
+        "bug_fixing",
+        "database_development",
+        "integration_development",
+        "refactoring",
+        "security_improvements"
+      ],
+      "unique_difficulties": [
+        "easy",
+        "hard",
+        "medium"
+      ],
+      "unique_modules": [
+        "alerts",
+        "app",
+        "orders",
+        "suppliers",
+        "warehouse"
+      ]
+    },
+    {
+      "repository_id": "b088ccdc-b5c2-46da-ac76-4052f278425b",
+      "repository_name": "orders-web",
+      "language": "TypeScript",
+      "requested_challenges": 10,
+      "generated_challenges": 10,
+      "skipped_duplicates": 0,
+      "generation_success_rate": 100.0,
+      "duplicate_challenge_rate": 0.0,
+      "references_attempted": 3,
+      "references_validated": 3,
+      "reference_success_rate": 100.0,
+      "test_suites_verified": 0,
+      "tests_executed": 0,
+      "tests_passed": 0,
+      "test_pass_rate": null,
+      "regression_runs": 0,
+      "regression_failures": 0,
+      "regression_failure_rate": null,
+      "unique_categories": [
+        "api_development",
+        "backend_development",
+        "database_development",
+        "frontend_development",
+        "integration_development",
+        "performance_optimization",
+        "refactoring",
+        "security_improvements"
+      ],
+      "unique_difficulties": [
+        "easy",
+        "hard",
+        "medium"
+      ],
+      "unique_modules": [
+        "components",
+        "hooks",
+        "orders",
+        "routes"
+      ]
+    }
+  ],
+  "reproducibility_report": {
+    "repeat_runs": 2,
+    "seed": 42,
+    "temperature": 0.2,
+    "provider": "local-grounded",
+    "model_version": "codebase-context-v1",
+    "comparisons_count": 9,
+    "equivalent_count": 9,
+    "reproducibility_rate": 100.0,
+    "average_semantic_similarity": 1.0,
+    "average_module_overlap": 1.0,
+    "pairs": [
+      {
+        "repository_id": "ea0c9d5f-5f96-4c97-99d9-5082c91c00da",
+        "repository_name": "shopping-app",
+        "run1_title": "Add Discount Code Support to Cart",
+        "run2_title": "Add Discount Code Support to Cart",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": true,
+        "equivalent": true
+      },
+      {
+        "repository_id": "ea0c9d5f-5f96-4c97-99d9-5082c91c00da",
+        "repository_name": "shopping-app",
+        "run1_title": "Extend the checkout interface with Filtering and Pagination",
+        "run2_title": "Extend the checkout interface with Filtering and Pagination",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": true,
+        "equivalent": true
+      },
+      {
+        "repository_id": "ea0c9d5f-5f96-4c97-99d9-5082c91c00da",
+        "repository_name": "shopping-app",
+        "run1_title": "Extend Products state Schema with Lifecycle Tracking",
+        "run2_title": "Extend Products state Schema with Lifecycle Tracking",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": true,
+        "equivalent": true
+      },
+      {
+        "repository_id": "83ca6606-1295-4b90-8554-8f8c777eaa24",
+        "repository_name": "inventory-api",
+        "run1_title": "Add Validation and Audit Rules to Alerts Service",
+        "run2_title": "Add Validation and Audit Rules to Alerts Service",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": true,
+        "equivalent": true
+      },
+      {
+        "repository_id": "83ca6606-1295-4b90-8554-8f8c777eaa24",
+        "repository_name": "inventory-api",
+        "run1_title": "Extend the orders interface with Filtering and Pagination",
+        "run2_title": "Extend the orders interface with Filtering and Pagination",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": true,
+        "equivalent": true
+      },
+      {
+        "repository_id": "83ca6606-1295-4b90-8554-8f8c777eaa24",
+        "repository_name": "inventory-api",
+        "run1_title": "Extend Suppliers state Schema with Lifecycle Tracking",
+        "run2_title": "Extend Suppliers state Schema with Lifecycle Tracking",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": true,
+        "equivalent": true
+      },
+      {
+        "repository_id": "b088ccdc-b5c2-46da-ac76-4052f278425b",
+        "repository_name": "orders-web",
+        "run1_title": "Add Validation and Audit Rules to Components Service",
+        "run2_title": "Add Validation and Audit Rules to Components Service",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": false,
+        "equivalent": true
+      },
+      {
+        "repository_id": "b088ccdc-b5c2-46da-ac76-4052f278425b",
+        "repository_name": "orders-web",
+        "run1_title": "Add Interactive Filtering and Empty-State UX in Hooks",
+        "run2_title": "Add Interactive Filtering and Empty-State UX in Hooks",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": false,
+        "equivalent": true
+      },
+      {
+        "repository_id": "b088ccdc-b5c2-46da-ac76-4052f278425b",
+        "repository_name": "orders-web",
+        "run1_title": "Extend GET /orders with Filtering and Pagination",
+        "run2_title": "Extend GET /orders with Filtering and Pagination",
+        "semantic_intent_similarity": 1.0,
+        "acceptance_criteria_similarity": 1.0,
+        "module_overlap_rate": 1.0,
+        "reference_validity_match": true,
+        "test_outcome_match": false,
+        "equivalent": true
+      }
+    ]
+  },
+  "test_effectiveness_report": {
+    "total_faults_injected": 18,
+    "faults_detected": 18,
+    "fault_detection_rate": 100.0,
+    "cases": [
+      {
+        "challenge_id": "cf5a2926-f276-4576-9820-6c19eb0715ed",
+        "challenge_title": "Add Discount Code Support to Cart",
+        "fault_type": "wrong_constant_return",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "19eb0715ed\\public_tests\\test_public_add_discount_code_support_to_car.py::test_public_discount_omitted_preserves_subtotal\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\cf5a2926-f276-4576-9820-6c19eb0715ed\\public_tests\\test_public_add_discount_code_support_to_car.py::test_public_discount_rejects_expired_code\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\cf5a2926-f276-4576-9820-6c19eb0715ed\\public_tests\\test_public_add_discount_code_support_to_car.py::test_public_discount_rejects_invalid_percentage\n11 failed in 1.19s\n"
+      },
+      {
+        "challenge_id": "cf5a2926-f276-4576-9820-6c19eb0715ed",
+        "challenge_title": "Add Discount Code Support to Cart",
+        "fault_type": "bypass_validation_guards",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "19eb0715ed\\hidden_tests\\test_hidden_add_discount_code_support_to_car.py::test_hidden_negative_subtotal_rejected\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\cf5a2926-f276-4576-9820-6c19eb0715ed\\public_tests\\test_public_add_discount_code_support_to_car.py::test_public_discount_rejects_expired_code\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\cf5a2926-f276-4576-9820-6c19eb0715ed\\public_tests\\test_public_add_discount_code_support_to_car.py::test_public_discount_rejects_invalid_percentage\n6 failed, 5 passed in 0.50s\n"
+      },
+      {
+        "challenge_id": "cf5a2926-f276-4576-9820-6c19eb0715ed",
+        "challenge_title": "Add Discount Code Support to Cart",
+        "fault_type": "zero_return_fault",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "\\public_tests\\test_public_add_discount_code_support_to_car.py::test_public_discount_omitted_preserves_subtotal\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\cf5a2926-f276-4576-9820-6c19eb0715ed\\public_tests\\test_public_add_discount_code_support_to_car.py::test_public_discount_rejects_expired_code\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\cf5a2926-f276-4576-9820-6c19eb0715ed\\public_tests\\test_public_add_discount_code_support_to_car.py::test_public_discount_rejects_invalid_percentage\n10 failed, 1 passed in 0.51s\n"
+      },
+      {
+        "challenge_id": "c4086683-9877-4f08-875d-4b794056f3c6",
+        "challenge_title": "Extend the checkout interface with Filtering and Pagination",
+        "fault_type": "wrong_constant_return",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "7-4f08-875d-4b794056f3c6\\hidden_tests\\test_hidden_extend_the_checkout_interface_wi.py::test_hidden_property_checkout_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\c4086683-9877-4f08-875d-4b794056f3c6\\public_tests\\test_public_extend_the_checkout_interface_wi.py::test_public_checkout_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\c4086683-9877-4f08-875d-4b794056f3c6\\public_tests\\test_public_extend_the_checkout_interface_wi.py::test_public_checkout_rejects_missing_payload\n7 failed in 2.77s\n"
+      },
+      {
+        "challenge_id": "c4086683-9877-4f08-875d-4b794056f3c6",
+        "challenge_title": "Extend the checkout interface with Filtering and Pagination",
+        "fault_type": "bypass_validation_guards",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "6\\hidden_tests\\test_hidden_extend_the_checkout_interface_wi.py::test_hidden_checkout_invalid_and_unexpected_types\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\c4086683-9877-4f08-875d-4b794056f3c6\\hidden_tests\\test_hidden_extend_the_checkout_interface_wi.py::test_hidden_checkout_missing_none_rejected\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\c4086683-9877-4f08-875d-4b794056f3c6\\public_tests\\test_public_extend_the_checkout_interface_wi.py::test_public_checkout_rejects_missing_payload\n3 failed, 4 passed in 2.44s\n"
+      },
+      {
+        "challenge_id": "c4086683-9877-4f08-875d-4b794056f3c6",
+        "challenge_title": "Extend the checkout interface with Filtering and Pagination",
+        "fault_type": "zero_return_fault",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "7-4f08-875d-4b794056f3c6\\hidden_tests\\test_hidden_extend_the_checkout_interface_wi.py::test_hidden_property_checkout_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\c4086683-9877-4f08-875d-4b794056f3c6\\public_tests\\test_public_extend_the_checkout_interface_wi.py::test_public_checkout_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\c4086683-9877-4f08-875d-4b794056f3c6\\public_tests\\test_public_extend_the_checkout_interface_wi.py::test_public_checkout_rejects_missing_payload\n7 failed in 2.82s\n"
+      },
+      {
+        "challenge_id": "f848a1d4-52b4-49e0-a77a-ad7402e826f6",
+        "challenge_title": "Extend Products state Schema with Lifecycle Tracking",
+        "fault_type": "wrong_constant_return",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "4-49e0-a77a-ad7402e826f6\\hidden_tests\\test_hidden_extend_products_state_schema_wit.py::test_hidden_property_products_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\f848a1d4-52b4-49e0-a77a-ad7402e826f6\\public_tests\\test_public_extend_products_state_schema_wit.py::test_public_products_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\f848a1d4-52b4-49e0-a77a-ad7402e826f6\\public_tests\\test_public_extend_products_state_schema_wit.py::test_public_products_rejects_missing_payload\n7 failed in 2.81s\n"
+      },
+      {
+        "challenge_id": "f848a1d4-52b4-49e0-a77a-ad7402e826f6",
+        "challenge_title": "Extend Products state Schema with Lifecycle Tracking",
+        "fault_type": "bypass_validation_guards",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "6\\hidden_tests\\test_hidden_extend_products_state_schema_wit.py::test_hidden_products_invalid_and_unexpected_types\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\f848a1d4-52b4-49e0-a77a-ad7402e826f6\\hidden_tests\\test_hidden_extend_products_state_schema_wit.py::test_hidden_products_missing_none_rejected\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\f848a1d4-52b4-49e0-a77a-ad7402e826f6\\public_tests\\test_public_extend_products_state_schema_wit.py::test_public_products_rejects_missing_payload\n3 failed, 4 passed in 2.45s\n"
+      },
+      {
+        "challenge_id": "f848a1d4-52b4-49e0-a77a-ad7402e826f6",
+        "challenge_title": "Extend Products state Schema with Lifecycle Tracking",
+        "fault_type": "zero_return_fault",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "4-49e0-a77a-ad7402e826f6\\hidden_tests\\test_hidden_extend_products_state_schema_wit.py::test_hidden_property_products_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\f848a1d4-52b4-49e0-a77a-ad7402e826f6\\public_tests\\test_public_extend_products_state_schema_wit.py::test_public_products_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\f848a1d4-52b4-49e0-a77a-ad7402e826f6\\public_tests\\test_public_extend_products_state_schema_wit.py::test_public_products_rejects_missing_payload\n7 failed in 2.85s\n"
+      },
+      {
+        "challenge_id": "bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99",
+        "challenge_title": "Add Validation and Audit Rules to Alerts Service",
+        "fault_type": "wrong_constant_return",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "9a-dca6-4e0c-824b-6ce7d25eac99\\hidden_tests\\test_hidden_add_validation_and_audit_rules_t.py::test_hidden_property_alerts_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99\\public_tests\\test_public_add_validation_and_audit_rules_t.py::test_public_alerts_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99\\public_tests\\test_public_add_validation_and_audit_rules_t.py::test_public_alerts_rejects_missing_payload\n7 failed in 3.09s\n"
+      },
+      {
+        "challenge_id": "bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99",
+        "challenge_title": "Add Validation and Audit Rules to Alerts Service",
+        "fault_type": "bypass_validation_guards",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "25eac99\\hidden_tests\\test_hidden_add_validation_and_audit_rules_t.py::test_hidden_alerts_invalid_and_unexpected_types\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99\\hidden_tests\\test_hidden_add_validation_and_audit_rules_t.py::test_hidden_alerts_missing_none_rejected\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99\\public_tests\\test_public_add_validation_and_audit_rules_t.py::test_public_alerts_rejects_missing_payload\n3 failed, 4 passed in 2.59s\n"
+      },
+      {
+        "challenge_id": "bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99",
+        "challenge_title": "Add Validation and Audit Rules to Alerts Service",
+        "fault_type": "zero_return_fault",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "9a-dca6-4e0c-824b-6ce7d25eac99\\hidden_tests\\test_hidden_add_validation_and_audit_rules_t.py::test_hidden_property_alerts_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99\\public_tests\\test_public_add_validation_and_audit_rules_t.py::test_public_alerts_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\bb1d7d9a-dca6-4e0c-824b-6ce7d25eac99\\public_tests\\test_public_add_validation_and_audit_rules_t.py::test_public_alerts_rejects_missing_payload\n7 failed in 2.81s\n"
+      },
+      {
+        "challenge_id": "627d2258-83d1-4f2b-8f54-5af21c5d80e8",
+        "challenge_title": "Extend the orders interface with Filtering and Pagination",
+        "fault_type": "wrong_constant_return",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "58-83d1-4f2b-8f54-5af21c5d80e8\\hidden_tests\\test_hidden_extend_the_orders_interface_with.py::test_hidden_property_orders_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\627d2258-83d1-4f2b-8f54-5af21c5d80e8\\public_tests\\test_public_extend_the_orders_interface_with.py::test_public_orders_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\627d2258-83d1-4f2b-8f54-5af21c5d80e8\\public_tests\\test_public_extend_the_orders_interface_with.py::test_public_orders_rejects_missing_payload\n7 failed in 2.78s\n"
+      },
+      {
+        "challenge_id": "627d2258-83d1-4f2b-8f54-5af21c5d80e8",
+        "challenge_title": "Extend the orders interface with Filtering and Pagination",
+        "fault_type": "bypass_validation_guards",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "c5d80e8\\hidden_tests\\test_hidden_extend_the_orders_interface_with.py::test_hidden_orders_invalid_and_unexpected_types\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\627d2258-83d1-4f2b-8f54-5af21c5d80e8\\hidden_tests\\test_hidden_extend_the_orders_interface_with.py::test_hidden_orders_missing_none_rejected\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\627d2258-83d1-4f2b-8f54-5af21c5d80e8\\public_tests\\test_public_extend_the_orders_interface_with.py::test_public_orders_rejects_missing_payload\n3 failed, 4 passed in 2.45s\n"
+      },
+      {
+        "challenge_id": "627d2258-83d1-4f2b-8f54-5af21c5d80e8",
+        "challenge_title": "Extend the orders interface with Filtering and Pagination",
+        "fault_type": "zero_return_fault",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "58-83d1-4f2b-8f54-5af21c5d80e8\\hidden_tests\\test_hidden_extend_the_orders_interface_with.py::test_hidden_property_orders_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\627d2258-83d1-4f2b-8f54-5af21c5d80e8\\public_tests\\test_public_extend_the_orders_interface_with.py::test_public_orders_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\627d2258-83d1-4f2b-8f54-5af21c5d80e8\\public_tests\\test_public_extend_the_orders_interface_with.py::test_public_orders_rejects_missing_payload\n7 failed in 2.81s\n"
+      },
+      {
+        "challenge_id": "72ab0d77-22aa-42d7-a2c8-6d073cd96904",
+        "challenge_title": "Extend Suppliers state Schema with Lifecycle Tracking",
+        "fault_type": "wrong_constant_return",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "2d7-a2c8-6d073cd96904\\hidden_tests\\test_hidden_extend_suppliers_state_schema_wi.py::test_hidden_property_suppliers_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\72ab0d77-22aa-42d7-a2c8-6d073cd96904\\public_tests\\test_public_extend_suppliers_state_schema_wi.py::test_public_suppliers_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\72ab0d77-22aa-42d7-a2c8-6d073cd96904\\public_tests\\test_public_extend_suppliers_state_schema_wi.py::test_public_suppliers_rejects_missing_payload\n7 failed in 2.82s\n"
+      },
+      {
+        "challenge_id": "72ab0d77-22aa-42d7-a2c8-6d073cd96904",
+        "challenge_title": "Extend Suppliers state Schema with Lifecycle Tracking",
+        "fault_type": "bypass_validation_guards",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "idden_tests\\test_hidden_extend_suppliers_state_schema_wi.py::test_hidden_suppliers_invalid_and_unexpected_types\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\72ab0d77-22aa-42d7-a2c8-6d073cd96904\\hidden_tests\\test_hidden_extend_suppliers_state_schema_wi.py::test_hidden_suppliers_missing_none_rejected\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\72ab0d77-22aa-42d7-a2c8-6d073cd96904\\public_tests\\test_public_extend_suppliers_state_schema_wi.py::test_public_suppliers_rejects_missing_payload\n3 failed, 4 passed in 2.46s\n"
+      },
+      {
+        "challenge_id": "72ab0d77-22aa-42d7-a2c8-6d073cd96904",
+        "challenge_title": "Extend Suppliers state Schema with Lifecycle Tracking",
+        "fault_type": "zero_return_fault",
+        "detected": true,
+        "exit_code": 1,
+        "output_excerpt": "2d7-a2c8-6d073cd96904\\hidden_tests\\test_hidden_extend_suppliers_state_schema_wi.py::test_hidden_property_suppliers_idempotency\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\72ab0d77-22aa-42d7-a2c8-6d073cd96904\\public_tests\\test_public_extend_suppliers_state_schema_wi.py::test_public_suppliers_normal_execution\nFAILED ..\\..\\tmpk2mbhq9c\\challenges\\72ab0d77-22aa-42d7-a2c8-6d073cd96904\\public_tests\\test_public_extend_suppliers_state_schema_wi.py::test_public_suppliers_rejects_missing_payload\n7 failed in 2.81s\n"
+      }
+    ]
+  },
+  "failed_experiments": [
+    {
+      "repository_id": "b088ccdc-b5c2-46da-ac76-4052f278425b",
+      "stage": "test_suite",
+      "challenge_id": "34dec642-7393-412b-a49d-bf979ef03a03",
+      "reason": "Tests generated, but runtime execution could not verify them in this environment."
+    },
+    {
+      "repository_id": "b088ccdc-b5c2-46da-ac76-4052f278425b",
+      "stage": "test_suite",
+      "challenge_id": "7d67efa4-4c28-43cf-bda8-b63be8c5a390",
+      "reason": "Tests generated, but runtime execution could not verify them in this environment."
+    },
+    {
+      "repository_id": "b088ccdc-b5c2-46da-ac76-4052f278425b",
+      "stage": "test_suite",
+      "challenge_id": "e7f527af-b4f6-46d9-99b4-01fa031b1d33",
+      "reason": "Tests generated, but runtime execution could not verify them in this environment."
+    }
+  ],
+  "limitations": [
+    "Docker daemon is not available on this host; reference/fault executions ran in isolated temporary directories rather than Docker containers.",
+    "To keep benchmark latency bounded, full reference/test/fault evaluation ran on the first 3 challenge(s) per repository while all 10 challenges were generated and schema-validated.",
+    "Non-Python repositories without installed runtime dependencies (e.g. node_modules) report skipped test execution rather than simulated passes."
+  ],
+  "duration_ms": 141470,
+  "created_at": "2026-12-05T08:01:25.206400Z"
+}

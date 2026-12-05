@@ -1,0 +1,72 @@
+diff --git a/app/cart/service.py b/app/cart/service.py
+index 37b054e..f6681bc 100644
+--- a/app/cart/service.py
++++ b/app/cart/service.py
+@@ -1,2 +1,44 @@
+ def get_cart_summary(item_id: int) -> dict[str, object]:
+     return {'module': 'cart', 'item_id': item_id, 'active': True}
++
++# --- Reference Extension: Discount Code Support ---
++from dataclasses import dataclass
++from datetime import datetime, timezone
++
++
++@dataclass(frozen=True)
++class DiscountRule:
++    code: str
++    percent: float
++    expires_at: datetime | None = None
++    active: bool = True
++
++
++def validate_discount_rule(rule: DiscountRule, *, now: datetime | None = None) -> DiscountRule:
++    """Validate discount code active state, percentage bounds, and expiry."""
++    if not rule.code or not rule.code.strip():
++        raise ValueError('Discount code must not be empty.')
++    if not rule.active:
++        raise ValueError('Discount code is inactive.')
++    if rule.percent < 0 or rule.percent > 100:
++        raise ValueError('Discount percentage must be between 0 and 100.')
++    current_time = now or datetime.now(timezone.utc)
++    if rule.expires_at is not None and current_time >= rule.expires_at:
++        raise ValueError('Discount code has expired.')
++    return rule
++
++
++def apply_discount_to_total(
++    subtotal_cents: int,
++    rule: DiscountRule | None = None,
++    *,
++    now: datetime | None = None,
++) -> int:
++    """Apply a validated percentage discount to a non-negative integer subtotal."""
++    if subtotal_cents < 0:
++        raise ValueError('Subtotal cannot be negative.')
++    if rule is None:
++        return subtotal_cents
++    validated = validate_discount_rule(rule, now=now)
++    discount_amount = round(subtotal_cents * (validated.percent / 100.0))
++    return max(0, subtotal_cents - discount_amount)
+diff --git a/tests/test_add_discount_code_support_to_car_feature.py b/tests/test_add_discount_code_support_to_car_feature.py
+new file mode 100644
+index 0000000..21751cd
+--- /dev/null
++++ b/tests/test_add_discount_code_support_to_car_feature.py
+@@ -0,0 +1,17 @@
++from datetime import datetime, timedelta, timezone
++import pytest
++from app.cart.service import DiscountRule, apply_discount_to_total, validate_discount_rule
++
++
++def test_valid_discount_reduces_total() -> None:
++    rule = DiscountRule(code='SAVE20', percent=20)
++    assert apply_discount_to_total(1000, rule) == 800
++
++
++def test_expired_and_invalid_discounts_rejected() -> None:
++    now = datetime.now(timezone.utc)
++    expired = DiscountRule(code='OLD', percent=10, expires_at=now - timedelta(minutes=1))
++    with pytest.raises(ValueError, match='expired'):
++        validate_discount_rule(expired, now=now)
++    with pytest.raises(ValueError, match='between 0 and 100'):
++        apply_discount_to_total(500, DiscountRule(code='BAD', percent=150))
